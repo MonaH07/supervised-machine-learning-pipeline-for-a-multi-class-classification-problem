@@ -1,0 +1,11 @@
+*.zip
+students.txt
+X_test_preprocessed.csv
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store
