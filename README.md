@@ -1,23 +1,13 @@
 # Multi-Class Classification Pipeline — XGBoost
 
-A modular **Python & XGBoost** supervised machine learning pipeline developed for **SENG 264 — Machine Learning** at Ankara Bilim University. The project preprocesses a synthetic tabular dataset (`2,250 × 4` features, 3 classes: `0`, `1`, `2`), resolves hidden data-quality issues, and serializes a portable **XGBoost (`.ubj`)** model paired with a metadata contract for reproducible inference.
+A modular **Python & XGBoost** supervised machine learning pipeline developed for **SENG 264 — Machine Learning** at Ankara Bilim University. The project preprocesses a synthetic tabular dataset (`2,250 × 4` features, 3 classes: `0`, `1`, `2`), addresses raw data-quality issues, and serializes a portable **XGBoost (`.ubj`)** model paired with a metadata contract for reproducible evaluation.
 
 ## Key Features
 
-- Modular pipeline split into `preprocess.py` and `train.py` (with standalone `predict.py` inference)
-- Handles raw data-quality challenges discovered during EDA: `[list exact issues you fixed]`
+- Modular pipeline split into `preprocess.py` and `train.py`
 - Native **XGBoost (`model.ubj`)** binary serialization paired with `model_metadata.json` (`framework` & `model_file` contract)
-- Pinned environment (`Python 3.11`, `xgboost==2.1.4`, `scikit-learn==1.6.1`, `pandas==2.2.3`, `numpy==1.26.4`)
-
-## Evaluation Results
-
-Evaluated using the course composite metric: `0.5 × Accuracy + 0.5 × Macro F1-Score`.
-
-| Metric | Validation Score |
-| :--- | ---: |
-| Accuracy | `[XX.XX%]` |
-| Macro F1-Score | `[XX.XX%]` |
-| **Composite Score** | **`[XX.XX%]`** |
+- Reproducible environment targeting `Python 3.11` with pinned package versions in `requirements.txt`
+- Evaluated using the course composite metric: `0.5 × Accuracy + 0.5 × Macro F1-Score`
 
 ## Repository Structure
 
@@ -37,8 +27,9 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 
-python preprocess.py
 python train.py
+# Supply an X_test.csv matching the training feature schema to run preprocessing:
+python preprocess.py
 ```
 
 > **Note:** Built on a synthetic course dataset for educational and benchmark modeling purposes.
